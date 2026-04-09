@@ -1,0 +1,2352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nanyuki Cottage Hospital</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --green-deep: #1a3a2a;
+            --green-mid: #2d5a3d;
+            --green-light: #4a8c5c;
+            --green-pale: #e8f4ed;
+            --green-mint: #c5e8d1;
+            --gold: #c8a84b;
+            --gold-light: #f0e0a0;
+            --cream: #faf7f2;
+            --white: #ffffff;
+            --text-dark: #1a1a1a;
+            --text-mid: #4a4a4a;
+            --text-light: #7a7a7a;
+            --border: rgba(26, 58, 42, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 17px;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.65;
+        }
+
+        /* ─── NAV ─── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 200;
+            background: rgba(26, 58, 42, 0.97);
+            backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2.5rem;
+            height: 68px;
+            border-bottom: 1px solid rgba(200, 168, 75, 0.3);
+        }
+
+        .nav-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--gold);
+            cursor: pointer;
+            line-height: 1.2;
+        }
+
+        .nav-logo span {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 300;
+            color: rgba(200, 168, 75, 0.7);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.92rem;
+            font-weight: 400;
+            padding: 0.45rem 0.9rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--gold);
+            border-color: rgba(200, 168, 75, 0.3);
+            background: rgba(200, 168, 75, 0.08);
+        }
+
+        .nav-cta {
+            background: var(--gold);
+            color: var(--green-deep);
+            padding: 0.5rem 1.2rem;
+            border-radius: 4px;
+            font-size: 0.92rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            white-space: nowrap;
+            margin-left: 0.5rem;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .nav-cta:hover {
+            background: var(--gold-light);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 6px;
+            background: none;
+            border: none;
+            z-index: 210;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 26px;
+            height: 2px;
+            background: var(--gold);
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        .hamburger.open span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.open span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 68px;
+            left: 0;
+            right: 0;
+            background: rgba(20, 50, 35, 0.99);
+            z-index: 199;
+            padding: 1.5rem 1.5rem 2rem;
+            border-bottom: 1px solid rgba(200, 168, 75, 0.2);
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .mobile-nav.open {
+            display: flex;
+        }
+
+        .mobile-nav-link {
+            color: rgba(255, 255, 255, 0.82);
+            font-size: 1.1rem;
+            padding: 0.9rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.2s;
+        }
+
+        .mobile-nav-link:hover,
+        .mobile-nav-link.active {
+            color: var(--gold);
+            background: rgba(200, 168, 75, 0.08);
+        }
+
+        .mobile-nav-cta {
+            margin-top: 1rem;
+            background: var(--gold);
+            color: var(--green-deep);
+            font-size: 1rem;
+            font-weight: 500;
+            padding: 0.95rem;
+            border-radius: 6px;
+            text-align: center;
+            cursor: pointer;
+            border: none;
+            width: 100%;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        /* ─── PAGES ─── */
+        .page {
+            display: none;
+            animation: fadeIn 0.45s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ─── TICKER ─── */
+        .accred-ticker {
+            background: var(--gold);
+            padding: 0.7rem 0;
+            overflow: hidden;
+            margin-top: 68px;
+        }
+
+        .ticker-inner {
+            display: flex;
+            animation: ticker 30s linear infinite;
+            white-space: nowrap;
+        }
+
+        .ticker-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--green-deep);
+            letter-spacing: 0.07em;
+            padding: 0 2.5rem;
+            text-transform: uppercase;
+        }
+
+        .ticker-dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--green-deep);
+            opacity: 0.45;
+        }
+
+        @keyframes ticker {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* ─── HERO ─── */
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow: hidden;
+            background: var(--green-deep);
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=1600&q=80') center/cover no-repeat;
+            opacity: 0.22;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(26, 58, 42, 0.93) 0%, rgba(26, 58, 42, 0.65) 60%, rgba(26, 58, 42, 0.3) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 780px;
+            padding: 6rem 4rem 4rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(200, 168, 75, 0.15);
+            border: 1px solid rgba(200, 168, 75, 0.4);
+            border-radius: 2rem;
+            padding: 0.4rem 1.1rem;
+            font-size: 0.82rem;
+            color: var(--gold);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--gold);
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.8rem, 6vw, 5.2rem);
+            font-weight: 300;
+            color: var(--white);
+            line-height: 1.08;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.15rem);
+            color: rgba(255, 255, 255, 0.75);
+            line-height: 1.8;
+            max-width: 520px;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--green-deep);
+            border: none;
+            padding: 0.95rem 2.2rem;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.38);
+            padding: 0.95rem 2.2rem;
+            font-size: 1rem;
+            font-weight: 400;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .hero-stats {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            gap: 2.5rem;
+            padding: 2rem 4rem;
+            border-top: 1px solid rgba(200, 168, 75, 0.18);
+            background: rgba(0, 0, 0, 0.25);
+        }
+
+        .stat-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.6rem;
+            font-weight: 600;
+            color: var(--gold);
+            line-height: 1;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.76rem;
+            color: rgba(255, 255, 255, 0.5);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-top: 0.3rem;
+            display: block;
+        }
+
+        /* ─── SECTION COMMONS ─── */
+        .section-eyebrow {
+            font-size: 0.78rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--green-light);
+            font-weight: 500;
+            margin-bottom: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-eyebrow::before {
+            content: '';
+            width: 28px;
+            height: 1px;
+            background: var(--green-light);
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-weight: 300;
+            color: var(--green-deep);
+            line-height: 1.15;
+            margin-bottom: 1.1rem;
+        }
+
+        .section-title em {
+            font-style: italic;
+            color: var(--green-light);
+        }
+
+        .section-sub {
+            font-size: 1.05rem;
+            color: var(--text-mid);
+            line-height: 1.8;
+            font-weight: 300;
+            max-width: 560px;
+        }
+
+        .pad {
+            padding: 5rem 4rem;
+        }
+
+        /* ─── ABOUT STRIP ─── */
+        .about-strip {
+            background: var(--white);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .about-img-wrap {
+            position: relative;
+            overflow: hidden;
+            min-height: 440px;
+        }
+
+        .about-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s;
+        }
+
+        .about-img-wrap:hover .about-img {
+            transform: scale(1.04);
+        }
+
+        .about-img-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, transparent 60%, var(--white) 100%);
+        }
+
+        .about-text {
+            padding: 5rem 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .about-text p {
+            font-size: 1rem;
+            color: var(--text-mid);
+            line-height: 1.85;
+            font-weight: 300;
+            margin-bottom: 1.1rem;
+        }
+
+        /* ─── VALUES ─── */
+        .values-section {
+            background: var(--green-deep);
+            padding: 5rem 4rem;
+        }
+
+        .values-section .section-eyebrow {
+            color: var(--gold);
+        }
+
+        .values-section .section-eyebrow::before {
+            background: var(--gold);
+        }
+
+        .values-section .section-title {
+            color: var(--white);
+        }
+
+        .values-section .section-title em {
+            color: var(--gold);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5px;
+            margin-top: 3rem;
+            border: 1.5px solid rgba(200, 168, 75, 0.2);
+        }
+
+        .value-card {
+            background: rgba(255, 255, 255, 0.04);
+            padding: 2.5rem 2rem;
+            border: 1px solid rgba(200, 168, 75, 0.1);
+            transition: all 0.3s;
+        }
+
+        .value-card:hover {
+            background: rgba(200, 168, 75, 0.08);
+            border-color: rgba(200, 168, 75, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .value-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 300;
+            color: rgba(200, 168, 75, 0.3);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .value-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.45rem;
+            font-weight: 600;
+            color: var(--gold);
+            margin-bottom: 0.8rem;
+        }
+
+        .value-text {
+            font-size: 0.97rem;
+            color: rgba(255, 255, 255, 0.62);
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* ─── HIGHLIGHTS ─── */
+        .highlights {
+            background: var(--cream);
+            padding: 5rem 4rem;
+        }
+
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .highlight-card {
+            overflow: hidden;
+            border-radius: 8px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(26, 58, 42, 0.12);
+        }
+
+        .highlight-img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .highlight-body {
+            padding: 1.75rem;
+        }
+
+        .highlight-tag {
+            font-size: 0.75rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--green-light);
+            font-weight: 500;
+            margin-bottom: 0.6rem;
+        }
+
+        .highlight-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.45rem;
+            font-weight: 600;
+            color: var(--green-deep);
+            margin-bottom: 0.7rem;
+            line-height: 1.3;
+        }
+
+        .highlight-text {
+            font-size: 0.97rem;
+            color: var(--text-mid);
+            line-height: 1.75;
+            font-weight: 300;
+        }
+
+        /* ─── PAGE HEROES ─── */
+        .page-hero {
+            padding: 9rem 4rem 5rem;
+            position: relative;
+            overflow: hidden;
+            background: var(--green-deep);
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0.13;
+        }
+
+        .page-hero>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-hero .section-title {
+            color: var(--white);
+            font-size: clamp(2.4rem, 5vw, 4.2rem);
+        }
+
+        .page-hero .section-sub {
+            color: rgba(255, 255, 255, 0.65);
+            max-width: 600px;
+        }
+
+        .page-hero .section-eyebrow {
+            color: var(--gold);
+        }
+
+        .page-hero .section-eyebrow::before {
+            background: var(--gold);
+        }
+
+        /* ─── SERVICES ─── */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .service-card:hover {
+            border-color: var(--green-light);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(26, 58, 42, 0.1);
+        }
+
+        .service-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            background: var(--green-pale);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .service-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--green-deep);
+            margin-bottom: 0.6rem;
+        }
+
+        .service-desc {
+            font-size: 0.97rem;
+            color: var(--text-mid);
+            line-height: 1.75;
+            font-weight: 300;
+        }
+
+        .specialists-band {
+            background: var(--green-deep);
+            padding: 4rem;
+        }
+
+        .specialists-band .section-eyebrow {
+            color: var(--gold);
+        }
+
+        .specialists-band .section-eyebrow::before {
+            background: var(--gold);
+        }
+
+        .specialists-band .section-title {
+            color: var(--white);
+            margin-bottom: 2rem;
+        }
+
+        .spec-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+        }
+
+        .spec-pill {
+            background: rgba(200, 168, 75, 0.1);
+            border: 1px solid rgba(200, 168, 75, 0.3);
+            color: rgba(255, 255, 255, 0.85);
+            padding: 0.5rem 1.1rem;
+            border-radius: 2rem;
+            font-size: 0.97rem;
+            font-weight: 300;
+        }
+
+        /* ─── ABOUT PAGE ─── */
+        .about-story {
+            background: var(--white);
+            padding: 5rem 4rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4.5rem;
+            align-items: center;
+        }
+
+        .about-story img {
+            width: 100%;
+            border-radius: 8px;
+            object-fit: cover;
+            height: 460px;
+        }
+
+        .about-story p {
+            font-size: 1rem;
+            color: var(--text-mid);
+            line-height: 1.9;
+            font-weight: 300;
+            margin-bottom: 1.1rem;
+        }
+
+        .about-story p:first-of-type {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            color: var(--green-deep);
+            font-style: italic;
+            font-weight: 300;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .mission-vision {
+            background: var(--cream);
+            padding: 5rem 4rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+        }
+
+        .mv-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2.5rem;
+            border-top: 3px solid var(--green-light);
+        }
+
+        .mv-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--green-light);
+            margin-bottom: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mv-label::before {
+            content: '';
+            width: 20px;
+            height: 1px;
+            background: var(--green-light);
+        }
+
+        .mv-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.65rem;
+            font-weight: 300;
+            color: var(--green-deep);
+            line-height: 1.35;
+            margin-bottom: 1rem;
+        }
+
+        .mv-card p {
+            font-size: 1rem;
+            color: var(--text-mid);
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* ─── ECO ─── */
+        .eco-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .eco-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .eco-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 36px rgba(26, 58, 42, 0.1);
+        }
+
+        .eco-card-img {
+            width: 100%;
+            height: 185px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .eco-card-body {
+            padding: 1.75rem;
+        }
+
+        .eco-card-icon {
+            font-size: 1.7rem;
+            margin-bottom: 0.8rem;
+            display: block;
+        }
+
+        .eco-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--green-deep);
+            margin-bottom: 0.7rem;
+        }
+
+        .eco-card p {
+            font-size: 0.97rem;
+            color: var(--text-mid);
+            line-height: 1.75;
+            font-weight: 300;
+        }
+
+        /* ─── COMMUNITY ─── */
+        .impact-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin: 2.5rem 0;
+        }
+
+        .impact-stat {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--green-pale);
+        }
+
+        .impact-stat-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 300;
+            color: var(--green-deep);
+            line-height: 1;
+            display: block;
+        }
+
+        .impact-stat-label {
+            font-size: 0.85rem;
+            color: var(--text-mid);
+            letter-spacing: 0.04em;
+            margin-top: 0.6rem;
+            display: block;
+        }
+
+        .program-list {
+            margin-top: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .program-item {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2rem 2.5rem;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 2rem;
+            align-items: start;
+            transition: all 0.2s;
+        }
+
+        .program-item:hover {
+            border-color: var(--green-light);
+            box-shadow: 0 4px 20px rgba(26, 58, 42, 0.06);
+        }
+
+        .program-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            font-weight: 300;
+            color: var(--green-mint);
+            line-height: 1;
+            min-width: 3rem;
+        }
+
+        .program-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--green-deep);
+            margin-bottom: 0.6rem;
+        }
+
+        .program-text {
+            font-size: 0.97rem;
+            color: var(--text-mid);
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* ─── CONTACT ─── */
+        .contact-body {
+            background: var(--cream);
+            padding: 5rem 4rem;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+        }
+
+        .contact-info h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.7rem;
+            font-weight: 600;
+            color: var(--green-deep);
+            margin-bottom: 1.75rem;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .contact-item:last-child {
+            border-bottom: none;
+        }
+
+        .contact-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            background: var(--green-pale);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .contact-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--green-light);
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-value {
+            font-size: 1rem;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .contact-form {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2.5rem;
+        }
+
+        .contact-form h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.7rem;
+            font-weight: 600;
+            color: var(--green-deep);
+            margin-bottom: 1.75rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-mid);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            color: var(--text-dark);
+            background: var(--cream);
+            transition: border-color 0.2s;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--green-light);
+        }
+
+        .form-group textarea {
+            height: 130px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-submit {
+            width: 100%;
+            background: var(--green-deep);
+            color: var(--white);
+            border: none;
+            padding: 1rem;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 6px;
+            cursor: pointer;
+            letter-spacing: 0.04em;
+            transition: all 0.2s;
+            margin-top: 0.5rem;
+        }
+
+        .form-submit:hover {
+            background: var(--green-mid);
+        }
+
+        /* ─── FOOTER ─── */
+        footer {
+            background: #0f1f17;
+            padding: 4rem;
+            border-top: 1px solid rgba(200, 168, 75, 0.2);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--gold);
+            margin-bottom: 0.6rem;
+        }
+
+        .footer-tagline {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.45);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        .footer-accreds {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .accred-badge {
+            background: rgba(200, 168, 75, 0.1);
+            border: 1px solid rgba(200, 168, 75, 0.25);
+            color: rgba(200, 168, 75, 0.85);
+            padding: 0.35rem 0.8rem;
+            border-radius: 2rem;
+            font-size: 0.8rem;
+        }
+
+        .footer-col h4 {
+            font-size: 0.75rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.4);
+            margin-bottom: 1.1rem;
+            font-weight: 500;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .footer-link {
+            font-size: 0.97rem;
+            color: rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            transition: color 0.2s;
+            font-weight: 300;
+        }
+
+        .footer-link:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .footer-bottom p {
+            font-size: 0.88rem;
+            color: rgba(255, 255, 255, 0.3);
+            font-weight: 300;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--cream);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--green-mid);
+            border-radius: 3px;
+        }
+
+        /* ═══════════════════════
+     RESPONSIVE: TABLET ≤1024px
+  ═══════════════════════ */
+        @media (max-width: 1024px) {
+            nav {
+                padding: 0 1.75rem;
+            }
+
+            .nav-links,
+            .nav-cta {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero-content {
+                padding: 5rem 2.5rem 3rem;
+            }
+
+            .hero-stats {
+                padding: 2rem 2.5rem;
+                gap: 2rem;
+            }
+
+            .about-strip {
+                grid-template-columns: 1fr;
+            }
+
+            .about-img-wrap {
+                min-height: 300px;
+            }
+
+            .about-img-overlay {
+                background: linear-gradient(to bottom, transparent 70%, var(--white) 100%);
+            }
+
+            .about-text {
+                padding: 3rem 2.5rem;
+            }
+
+            .highlights-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .highlights-grid .highlight-card:last-child {
+                grid-column: 1 / -1;
+            }
+
+            .values-section {
+                padding: 4rem 2.5rem;
+            }
+
+            .highlights {
+                padding: 4rem 2.5rem;
+            }
+
+            .page-hero {
+                padding: 8rem 2.5rem 4rem;
+            }
+
+            .about-story {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+                padding: 4rem 2.5rem;
+            }
+
+            .about-story img {
+                height: 320px;
+            }
+
+            .mission-vision {
+                grid-template-columns: 1fr;
+                padding: 4rem 2.5rem;
+            }
+
+            .eco-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .eco-grid .eco-card:last-child {
+                grid-column: 1 / -1;
+            }
+
+            .pad {
+                padding: 4rem 2.5rem;
+            }
+
+            .impact-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .contact-body {
+                grid-template-columns: 1fr;
+                padding: 4rem 2.5rem;
+                gap: 2.5rem;
+            }
+
+            .specialists-band {
+                padding: 3.5rem 2.5rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 2.5rem;
+            }
+
+            .footer-grid>div:first-child {
+                grid-column: 1 / -1;
+            }
+
+            footer {
+                padding: 3.5rem 2.5rem;
+            }
+        }
+
+        /* ═══════════════════════
+     RESPONSIVE: MOBILE ≤640px
+  ═══════════════════════ */
+        @media (max-width: 640px) {
+            html {
+                font-size: 16px;
+            }
+
+            nav {
+                padding: 0 1.25rem;
+                height: 62px;
+            }
+
+            .accred-ticker {
+                margin-top: 62px;
+            }
+
+            .mobile-nav {
+                top: 62px;
+            }
+
+            .nav-logo {
+                font-size: 1.15rem;
+            }
+
+            .hero h1 {
+                font-size: clamp(2.3rem, 8vw, 3rem);
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .hero-content {
+                padding: 4rem 1.5rem 2.5rem;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+            }
+
+            .btn-primary,
+            .btn-outline {
+                width: 100%;
+                text-align: center;
+                padding: 1.1rem;
+            }
+
+            .hero-stats {
+                flex-wrap: wrap;
+                gap: 1.5rem;
+                padding: 1.75rem 1.5rem;
+            }
+
+            .stat-num {
+                font-size: 2.1rem;
+            }
+
+            .about-text {
+                padding: 2.5rem 1.5rem;
+            }
+
+            .values-section {
+                padding: 3.5rem 1.5rem;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .highlights {
+                padding: 3.5rem 1.5rem;
+            }
+
+            .highlights-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .highlights-grid .highlight-card:last-child {
+                grid-column: unset;
+            }
+
+            .highlight-img {
+                height: 190px;
+            }
+
+            .page-hero {
+                padding: 7rem 1.5rem 3.5rem;
+            }
+
+            .page-hero .section-title {
+                font-size: clamp(2rem, 7vw, 2.8rem);
+            }
+
+            .pad {
+                padding: 3.5rem 1.5rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .eco-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .eco-grid .eco-card:last-child {
+                grid-column: unset;
+            }
+
+            .about-story {
+                padding: 3.5rem 1.5rem;
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .about-story img {
+                height: 240px;
+            }
+
+            .about-story p:first-of-type {
+                font-size: 1.2rem;
+            }
+
+            .mission-vision {
+                padding: 3.5rem 1.5rem;
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .mv-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .impact-stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+            }
+
+            .impact-stat {
+                padding: 1.75rem 0.75rem;
+            }
+
+            .impact-stat-num {
+                font-size: 2.4rem;
+            }
+
+            .program-item {
+                padding: 1.5rem;
+                grid-template-columns: auto 1fr;
+                gap: 1.25rem;
+            }
+
+            .program-num {
+                font-size: 2.2rem;
+                min-width: 2.5rem;
+            }
+
+            .contact-body {
+                padding: 3.5rem 1.5rem;
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .contact-form {
+                padding: 1.75rem 1.5rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .specialists-band {
+                padding: 3rem 1.5rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-grid>div:first-child {
+                grid-column: unset;
+            }
+
+            footer {
+                padding: 3rem 1.5rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .section-title {
+                font-size: clamp(1.9rem, 6vw, 2.6rem);
+            }
+        }
+
+        /* ═══════════════════════
+     RESPONSIVE: TINY ≤380px
+  ═══════════════════════ */
+        @media (max-width: 380px) {
+            html {
+                font-size: 15px;
+            }
+
+            .hero h1 {
+                font-size: 2.1rem;
+            }
+
+            .impact-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-stats {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-logo" onclick="showPage('home')">Nanyuki Cottage Hospital<span>Est. 1920s · Mount Kenya</span>
+        </div>
+        <div class="nav-links">
+            <span class="nav-link active" id="nav-home" onclick="showPage('home')">Home</span>
+            <span class="nav-link" id="nav-about" onclick="showPage('about')">About</span>
+            <span class="nav-link" id="nav-services" onclick="showPage('services')">Services</span>
+            <span class="nav-link" id="nav-sustainability" onclick="showPage('sustainability')">Sustainability</span>
+            <span class="nav-link" id="nav-community" onclick="showPage('community')">Community</span>
+            <span class="nav-link" id="nav-contact" onclick="showPage('contact')">Contact</span>
+            <button class="nav-cta" onclick="showPage('contact')">Book Appointment</button>
+        </div>
+        <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- MOBILE DRAWER -->
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-link active" id="mnav-home" onclick="showPage('home');toggleMenu()">Home</div>
+        <div class="mobile-nav-link" id="mnav-about" onclick="showPage('about');toggleMenu()">About Us</div>
+        <div class="mobile-nav-link" id="mnav-services" onclick="showPage('services');toggleMenu()">Our Services</div>
+        <div class="mobile-nav-link" id="mnav-sustainability" onclick="showPage('sustainability');toggleMenu()">
+            Sustainability</div>
+        <div class="mobile-nav-link" id="mnav-community" onclick="showPage('community');toggleMenu()">Community</div>
+        <div class="mobile-nav-link" id="mnav-contact" onclick="showPage('contact');toggleMenu()">Contact</div>
+        <button class="mobile-nav-cta" onclick="showPage('contact');toggleMenu()">Book an Appointment →</button>
+    </div>
+
+    <!-- TICKER -->
+    <div class="accred-ticker">
+        <div class="ticker-inner">
+            <span class="ticker-item"><span class="ticker-dot"></span>NHIF Accredited</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>Level 5 Tertiary Care</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>Best Covid Vaccination Centre — Mt Kenya</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>100% Daytime Solar Powered</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>100 Years of Care & Excellence</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>Open 24 Hours</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>ISO Certification in Progress</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>JCI Accreditation Initiated</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>NHIF Accredited</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>Level 5 Tertiary Care</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>Best Covid Vaccination Centre — Mt Kenya</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>100% Daytime Solar Powered</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>100 Years of Care & Excellence</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>Open 24 Hours</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>ISO Certification in Progress</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>JCI Accreditation Initiated</span>
+        </div>
+    </div>
+
+    <!-- ══ HOME ══ -->
+    <div class="page active" id="page-home">
+        <div class="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <div class="hero-badge">A Century of Healing</div>
+                <h1>Where <em>compassion</em><br>meets excellence</h1>
+                <p>Since the 1920s, Nanyuki Cottage Hospital has stood at the heart of the Mount Kenya community — a
+                    not-for-profit institution committed to exceptional, affordable healthcare for all.</p>
+                <div class="hero-actions">
+                    <button class="btn-primary" onclick="showPage('services')">Explore Our Services</button>
+                    <button class="btn-outline" onclick="showPage('about')">Our Story</button>
+                </div>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item"><span class="stat-num">100+</span><span class="stat-label">Years of
+                        Service</span></div>
+                <div class="stat-item"><span class="stat-num">100</span><span class="stat-label">Bed Capacity</span>
+                </div>
+                <div class="stat-item"><span class="stat-num">10k+</span><span class="stat-label">Vaccines Given</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-strip">
+            <div class="about-img-wrap">
+                <img class="about-img" src="https://images.pexels.com/photos/18418535/pexels-photo-18418535.jpeg"
+                    alt="Hospital care" />
+                <div class="about-img-overlay"></div>
+            </div>
+            <div class="about-text">
+                <div class="section-eyebrow">Who We Are</div>
+                <h2 class="section-title">A unique eco-friendly<br><em>multi-specialty hospital</em></h2>
+                <p>At the foothills of Mount Kenya, we are a Level 5 Tertiary Care institution — not-for-profit in every
+                    sense of the word. Managed by a volunteering board and sustained by the generosity of donors, our
+                    sole purpose is your well-being.</p>
+                <p>We believe access to good healthcare is a basic human right. Our admission requirements are flexible,
+                    our tariffs evaluated on affordability, and our commitment to every patient — regardless of
+                    financial circumstance — unwavering.</p>
+                <button class="btn-primary" style="margin-top:1.5rem;width:fit-content;"
+                    onclick="showPage('about')">Read Our Full Story</button>
+            </div>
+        </div>
+
+        <div class="highlights">
+            <div class="section-eyebrow">What Sets Us Apart</div>
+            <h2 class="section-title">Care that goes <em>beyond</em> the walls</h2>
+            <div class="highlights-grid">
+                <div class="highlight-card" onclick="showPage('services')">
+                    <img class="highlight-img"
+                        src="https://images.pexels.com/photos/7298544/pexels-photo-7298544.jpeg"
+                        alt="Medical care" />
+                    <div class="highlight-body">
+                        <div class="highlight-tag">Clinical Excellence</div>
+                        <div class="highlight-title">Multi-Specialty Tertiary Care</div>
+                        <div class="highlight-text">From neurosurgery to oncology, paediatrics to renal dialysis — our
+                            specialist consultants deliver world-class care close to home, 24 hours a day.</div>
+                    </div>
+                </div>
+                <div class="highlight-card" onclick="showPage('sustainability')">
+                    <img class="highlight-img"
+                        src="https://images.pexels.com/photos/9799706/pexels-photo-9799706.jpeg"
+                        alt="Solar power" />
+                    <div class="highlight-body">
+                        <div class="highlight-tag">Sustainability</div>
+                        <div class="highlight-title">Kenya's Eco-Friendly Hospital</div>
+                        <div class="highlight-text">Powered 100% by solar during daylight hours, we are pioneering a
+                            greener future for healthcare — planting 10,000 trees and reducing our carbon footprint
+                            every year.</div>
+                    </div>
+                </div>
+                <div class="highlight-card" onclick="showPage('community')">
+                    <img class="highlight-img"
+                        src="https://www.shutterstock.com/image-photo/palms-hands-happy-group-multinational-600nw-1590586291.jpg" alt="Community" />
+                    <div class="highlight-body">
+                        <div class="highlight-tag">Community First</div>
+                        <div class="highlight-title">Reaching Every Corner</div>
+                        <div class="highlight-text">Medical camps, a Needy Patient Fund, and outreach programs that have
+                            served thousands — because no one should go without care for lack of finances.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="values-section">
+            <div class="section-eyebrow">Our Foundation</div>
+            <h2 class="section-title">Guided by <em>values</em> that matter</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-num">01</div>
+                    <div class="value-title">Integrity</div>
+                    <div class="value-text">Truthful and honest in all areas of life. Carrying each action with honesty
+                        fosters trustworthiness with our patients, partners, and community.</div>
+                </div>
+                <div class="value-card">
+                    <div class="value-num">02</div>
+                    <div class="value-title">Excellence</div>
+                    <div class="value-text">Continuous improvement, intense focus on patient needs, and dedication to
+                        meet those needs with urgency and professionalism in every interaction.</div>
+                </div>
+                <div class="value-card">
+                    <div class="value-num">03</div>
+                    <div class="value-title">Respect</div>
+                    <div class="value-text">We treat everyone — patients, colleagues, partners — with the fundamental
+                        respect that allows us to serve with compassion and accomplish shared goals.</div>
+                </div>
+                <div class="value-card">
+                    <div class="value-num">04</div>
+                    <div class="value-title">Equality & Inclusion</div>
+                    <div class="value-text">Regardless of age, ethnicity, gender or culture — every individual is valued
+                        equally. We celebrate the diversity of thought, background and belief.</div>
+                </div>
+                <div class="value-card">
+                    <div class="value-num">05</div>
+                    <div class="value-title">Speed & Simplicity</div>
+                    <div class="value-text">Quick, easy and humble experiences for our patients. We use technology to
+                        simplify processes and take proactive action to delight everyone we serve.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ ABOUT ══ -->
+    <div class="page" id="page-about">
+        <div class="page-hero"
+            style="background-image:url('https://images.unsplash.com/photo-1551076805-e1869033e561?w=1400&q=80');background-size:cover;background-position:center;">
+            <style>
+                #page-about .page-hero::before {
+                    background-image: url('https://images.unsplash.com/photo-1551076805-e1869033e561?w=1400&q=80');
+                }
+            </style>
+            <div class="section-eyebrow">Our Story</div>
+            <h1 class="section-title">A century of care<br><em style="color:var(--gold);">in the shadow of the
+                    mountain</em></h1>
+            <p class="section-sub">From a small clinic in the 1920s to one of East Africa's most respected tertiary care
+                hospitals — this is our story.</p>
+        </div>
+
+        <div class="about-story">
+            <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800&q=80" alt="Hospital campus" />
+            <div>
+                <p>Founded in the 1920s to serve British settlers near the base of Mount Kenya, Nanyuki Cottage Hospital
+                    has grown over a century into something far greater: a beacon of affordable, compassionate,
+                    multi-specialty care for the entire region.</p>
+                <p>Today we operate as a not-for-profit Level 5 Tertiary Care institution, managed by a volunteering
+                    Board and Trustees whose only motive is service. Our 100-bed campus — including Gundua Health Centre
+                    and the new Satellite Town Clinic — continues to grow.</p>
+                <p>In 2021, as part of our centenary celebration, we established the Needy Patient Fund to ensure that
+                    financial constraints never stand between a patient and life-saving care. Flexible admission
+                    requirements and micro-tariffs reflect our founding belief: healthcare is a human right.</p>
+                <button class="btn-primary" style="margin-top:1.5rem;" onclick="showPage('services')">Explore Our
+                    Services →</button>
+            </div>
+        </div>
+
+        <div class="mission-vision">
+            <div class="mv-card">
+                <div class="mv-label">Our Vision</div>
+                <h3>"To be a leading Tertiary care multi-specialty healthcare organisation in East Africa by 2026"</h3>
+                <p>We are building toward a future where Nanyuki Cottage Hospital is recognised across the continent as
+                    a benchmark for compassionate, eco-conscious, high-quality care.</p>
+            </div>
+            <div class="mv-card">
+                <div class="mv-label">Our Mission</div>
+                <h3>Exceptional evidence-based healthcare in a safe, compassionate environment</h3>
+                <p>Patient-focused services through collaboration, innovation and the latest technologies — at an
+                    affordable cost, as the referral centre of choice for the Mount Kenya region and beyond.</p>
+            </div>
+        </div>
+
+        <div style="background:var(--white);" class="pad">
+            <div class="section-eyebrow">Recognition & Accreditation</div>
+            <h2 class="section-title">Trusted and <em>recognised</em></h2>
+            <div
+                style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;margin-top:2.5rem;">
+                <div
+                    style="padding:2rem;border:1px solid var(--border);border-radius:8px;border-left:3px solid var(--green-light);">
+                    <div
+                        style="font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--green-light);margin-bottom:0.8rem;">
+                        Accreditation</div>
+                    <div
+                        style="font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:600;color:var(--green-deep);margin-bottom:0.5rem;">
+                        NHIF Accredited</div>
+                    <div style="font-size:0.97rem;color:var(--text-mid);line-height:1.75;font-weight:300;">Recognised by
+                        the National Hospital Insurance Fund and all major insurance companies in Kenya.</div>
+                </div>
+                <div
+                    style="padding:2rem;border:1px solid var(--border);border-radius:8px;border-left:3px solid var(--gold);">
+                    <div
+                        style="font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:0.8rem;">
+                        Award</div>
+                    <div
+                        style="font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:600;color:var(--green-deep);margin-bottom:0.5rem;">
+                        Best Vaccination Centre</div>
+                    <div style="font-size:0.97rem;color:var(--text-mid);line-height:1.75;font-weight:300;">Best private
+                        COVID-19 vaccination centre in the Mt Kenya region — with zero spoilt vaccines on record.</div>
+                </div>
+                <div
+                    style="padding:2rem;border:1px solid var(--border);border-radius:8px;border-left:3px solid var(--green-light);">
+                    <div
+                        style="font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--green-light);margin-bottom:0.8rem;">
+                        In Progress</div>
+                    <div
+                        style="font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:600;color:var(--green-deep);margin-bottom:0.5rem;">
+                        ISO & JCI Certification</div>
+                    <div style="font-size:0.97rem;color:var(--text-mid);line-height:1.75;font-weight:300;">Pursuing
+                        international quality standards to strengthen trust and clinical governance across all
+                        facilities.</div>
+                </div>
+                <div
+                    style="padding:2rem;border:1px solid var(--border);border-radius:8px;border-left:3px solid var(--gold);">
+                    <div
+                        style="font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:0.8rem;">
+                        Coming Soon</div>
+                    <div
+                        style="font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:600;color:var(--green-deep);margin-bottom:0.5rem;">
+                        Teaching & Referral Hospital</div>
+                    <div style="font-size:0.97rem;color:var(--text-mid);line-height:1.75;font-weight:300;">Plans
+                        underway to establish a full teaching hospital with expanded infrastructure and human resources.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ SERVICES ══ -->
+    <div class="page" id="page-services">
+        <div class="page-hero"
+            style="background-image:url('https://images.unsplash.com/photo-1530497610245-94d3c16cda28?w=1400&q=80');background-size:cover;">
+            <div class="section-eyebrow">Our Services</div>
+            <h1 class="section-title">Comprehensive care,<br><em style="color:var(--gold);">under one roof</em></h1>
+            <p class="section-sub">From emergency medicine to specialist surgery, elder care to maternal health — our
+                multidisciplinary team covers every dimension of your health journey, round the clock.</p>
+        </div>
+
+        <div class="pad" style="background:var(--cream);">
+            <div class="section-eyebrow">Core Services</div>
+            <h2 class="section-title">Always here, <em>always ready</em></h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🏥</div>
+                    <div class="service-title">24-Hour Inpatient & Outpatient</div>
+                    <div class="service-desc">Round-the-clock care with wards, duplex rooms and executive private rooms.
+                        Fully equipped modern ambulances for emergency transport throughout the region.</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔬</div>
+                    <div class="service-title">Advanced Pathology Lab</div>
+                    <div class="service-desc">State-of-the-art diagnostic laboratory offering a full spectrum of
+                        pathology services to support accurate, timely clinical decisions.</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📡</div>
+                    <div class="service-title">Radiology & Imaging</div>
+                    <div class="service-desc">CT Scan, Ultrasound with 3D/4D Colour Doppler, and Dental X-Ray — advanced
+                        imaging technology for precise, confident diagnosis.</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💊</div>
+                    <div class="service-title">24-Hour Pharmacy</div>
+                    <div class="service-desc">Affordable, fully stocked pharmacy available around the clock — ensuring
+                        medications are always accessible to every patient.</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🧑‍⚕️</div>
+                    <div class="service-title">Dialysis & Renal Care</div>
+                    <div class="service-desc">Dedicated dialysis unit providing life-sustaining renal care services in a
+                        comfortable, compassionate environment with specialist oversight.</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">👁️</div>
+                    <div class="service-title">Optical Services & Free Eye Test</div>
+                    <div class="service-desc">Comprehensive optical care including free eye tests — because vision
+                        health should never be a luxury beyond reach.</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🤱</div>
+                    <div class="service-title">Maternity & Family Planning</div>
+                    <div class="service-desc">Full maternity services from antenatal care through delivery, alongside
+                        family planning consultation and postnatal support.</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🦷</div>
+                    <div class="service-title">Dental Care Services</div>
+                    <div class="service-desc">Comprehensive dental care delivered by skilled professionals in a modern,
+                        fully equipped dental suite.</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🏃</div>
+                    <div class="service-title">Physiotherapy & Occupational Therapy</div>
+                    <div class="service-desc">Personalised rehabilitation programmes to restore movement, function and
+                        independence for patients of all ages.</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🧬</div>
+                    <div class="service-title">Oncology & Chemotherapy</div>
+                    <div class="service-desc">Specialist oncology care including chemotherapy, delivered with
+                        compassion, clinical precision, and a team approach.</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🧠</div>
+                    <div class="service-title">De-addiction, CCC/VCT & Epilepsy</div>
+                    <div class="service-desc">Recognised regional centre for de-addiction, HIV/AIDS comprehensive care,
+                        and epilepsy management with regular mental health programmes.</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🕊️</div>
+                    <div class="service-title">Mortuary & Funeral Home</div>
+                    <div class="service-desc">A state-of-the-art mortuary and funeral home with post-mortem services —
+                        one of the most advanced of its kind in Kenya.</div>
+                </div>
+            </div>
+        </div>
+
+        <div style="background:var(--green-pale);" class="pad">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;" id="assisted-grid">
+                <div>
+                    <div class="section-eyebrow">Elder Care</div>
+                    <h2 class="section-title">Louise Decker Centre —<br><em>home away from home</em></h2>
+                    <p
+                        style="font-size:1rem;color:var(--text-mid);line-height:1.85;font-weight:300;margin-bottom:1rem;">
+                        Pioneers of assisted living in Kenya, the Louise Decker Centre offers 16-bed private,
+                        self-contained accommodation set along the lush banks of the River Nanyuki. Our highly qualified
+                        staff provides 24-hour supervision with warmth and dignity.</p>
+                    <p style="font-size:1rem;color:var(--text-mid);line-height:1.85;font-weight:300;">From deluxe rooms
+                        to riverside cottages, elderly residents enjoy healthcare that genuinely meets comfort — for
+                        both assisted living and independent seniors needing close medical supervision.</p>
+                </div>
+                <img src="https://images.unsplash.com/photo-1568123958647-2e85e5b4c8fe?w=800&q=80" alt="Assisted living"
+                    style="width:100%;height:380px;object-fit:cover;border-radius:8px;" id="assisted-img" />
+            </div>
+        </div>
+
+        <div class="specialists-band">
+            <div class="section-eyebrow">Our Specialists</div>
+            <h2 class="section-title">Expert consultants <em>across all disciplines</em></h2>
+            <div class="spec-pills">
+                <span class="spec-pill">Paediatrician</span>
+                <span class="spec-pill">Gynaecologist & Obstetrician</span>
+                <span class="spec-pill">Neurosurgeon</span>
+                <span class="spec-pill">Orthopaedic Surgeon</span>
+                <span class="spec-pill">Spine Surgeon</span>
+                <span class="spec-pill">General Surgeon</span>
+                <span class="spec-pill">ENT Specialist</span>
+                <span class="spec-pill">Psychologist</span>
+                <span class="spec-pill">Cardiologist</span>
+                <span class="spec-pill">Internal Medicine</span>
+                <span class="spec-pill">Family Physician</span>
+                <span class="spec-pill">Nutritionist</span>
+                <span class="spec-pill">Oncologist</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ SUSTAINABILITY ══ -->
+    <div class="page" id="page-sustainability">
+        <div class="page-hero" style="background:#0d2218;">
+            <style>
+                #page-sustainability .page-hero::before {
+                    background-image: url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1400&q=80');
+                    opacity: 0.28;
+                }
+            </style>
+            <div class="section-eyebrow" style="color:#7dd896;"><span
+                    style="display:inline-block;width:28px;height:1px;background:#7dd896;margin-right:10px;vertical-align:middle;"></span>Sustainability
+            </div>
+            <h1 class="section-title" style="color:var(--white);">Healing people,<br><em style="color:#7dd896;">healing
+                    the planet</em></h1>
+            <p class="section-sub" style="color:rgba(255,255,255,0.65);">We are committed to becoming a fully
+                carbon-neutral hospital — proving that healthcare and environmental stewardship can go hand in hand.</p>
+        </div>
+
+        <div class="pad" style="background:var(--cream);">
+            <div class="section-eyebrow">Our Green Commitments</div>
+            <h2 class="section-title">Building an <em>eco-hospital</em> for the future</h2>
+            <div class="eco-grid">
+                <div class="eco-card"><img class="eco-card-img"
+                        src="https://images.pexels.com/photos/4320449/pexels-photo-4320449.jpeg" alt="Solar" />
+                    <div class="eco-card-body"><span class="eco-card-icon">☀️</span>
+                        <h3>100% Daytime Solar Power</h3>
+                        <p>In partnership with EcoNet/DPA, our entire campus runs on clean solar energy throughout the
+                            day — significantly reducing our reliance on grid electricity and carbon emissions.</p>
+                    </div>
+                </div>
+                <div class="eco-card"><img class="eco-card-img"
+                        src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&q=80" alt="Forest" />
+                    <div class="eco-card-body"><span class="eco-card-icon">🌳</span>
+                        <h3>10,000 Trees Initiative</h3>
+                        <p>We planted 100 trees in 2020 and have ambitious plans to plant 10,000 more with Kenya Forest
+                            Services — restoring native ecosystems and improving air quality for our community.</p>
+                    </div>
+                </div>
+                <div class="eco-card"><img class="eco-card-img"
+                        src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=600&q=80"
+                        alt="Environment" />
+                    <div class="eco-card-body"><span class="eco-card-icon">♻️</span>
+                        <h3>Carbon Neutral Goal</h3>
+                        <p>Our strategic roadmap commits to full carbon neutrality. We continuously review our waste,
+                            water, and energy systems to minimise our environmental footprint at every stage.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="background:var(--green-deep);padding:5rem 4rem;" id="eco-why">
+            <div class="section-eyebrow" style="color:var(--gold);"><span
+                    style="display:inline-block;width:28px;height:1px;background:var(--gold);margin-right:10px;vertical-align:middle;"></span>Why
+                It Matters</div>
+            <h2 class="section-title" style="color:var(--white);max-width:620px;">A healthy environment<br>means <em
+                    style="color:var(--gold);">healthier patients</em></h2>
+            <div
+                style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;margin-top:3rem;">
+                <div
+                    style="padding:2rem;border:1px solid rgba(200,168,75,0.2);border-radius:8px;background:rgba(255,255,255,0.03);">
+                    <div
+                        style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--gold);margin-bottom:0.85rem;">
+                        The River Nanyuki Ecosystem</div>
+                    <p style="font-size:1rem;color:rgba(255,255,255,0.65);line-height:1.85;font-weight:300;">Our
+                        hospital sits along the banks of the River Nanyuki. Protecting this ecosystem is not just an
+                        environmental duty — it directly impacts the health and livelihoods of thousands downstream.</p>
+                </div>
+                <div
+                    style="padding:2rem;border:1px solid rgba(200,168,75,0.2);border-radius:8px;background:rgba(255,255,255,0.03);">
+                    <div
+                        style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--gold);margin-bottom:0.85rem;">
+                        Mount Kenya Biodiversity</div>
+                    <p style="font-size:1rem;color:rgba(255,255,255,0.65);line-height:1.85;font-weight:300;">The Mount
+                        Kenya region hosts extraordinary biodiversity. As a prominent institution in this landscape, we
+                        hold a responsibility to model sustainable stewardship that others can follow.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ COMMUNITY ══ -->
+    <div class="page" id="page-community">
+        <div class="page-hero"
+            style="background-image:url('https://images.pexels.com/photos/5234504/pexels-photo-5234504.jpeg');background-size:cover;">
+            <div class="section-eyebrow">Community Impact</div>
+            <h1 class="section-title">We are not just a hospital —<br><em style="color:var(--gold);">we are a
+                    neighbour</em></h1>
+            <p class="section-sub">Through medical camps, outreach programmes, and community partnerships, we actively
+                invest in the well-being of every person in the Mount Kenya region.</p>
+        </div>
+
+        <div class="pad" style="background:var(--white);">
+            <div class="section-eyebrow">Our Reach in Numbers</div>
+            <h2 class="section-title">Impact that <em>speaks for itself</em></h2>
+            <div class="impact-stats">
+                <div class="impact-stat"><span class="impact-stat-num">1,200+</span><span class="impact-stat-label">Camp
+                        patients served (2019)</span></div>
+                <div class="impact-stat"><span class="impact-stat-num">800+</span><span class="impact-stat-label">Served
+                        despite pandemic (2020)</span></div>
+                <div class="impact-stat"><span class="impact-stat-num">10,000+</span><span
+                        class="impact-stat-label">Covid vaccines administered</span></div>
+                <div class="impact-stat"><span class="impact-stat-num">100</span><span class="impact-stat-label">Years
+                        serving the community</span></div>
+            </div>
+            <div
+                style="background:var(--green-pale);border-radius:8px;padding:2.5rem;border-left:3px solid var(--green-light);">
+                <p
+                    style="font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:300;color:var(--green-deep);line-height:1.65;margin:0;">
+                    "Access to good healthcare should be a basic human right. No patient should go without medical aid
+                    for lack of finances."</p>
+                <p
+                    style="font-size:0.82rem;color:var(--text-light);margin-top:0.85rem;letter-spacing:0.1em;text-transform:uppercase;">
+                    — Nanyuki Cottage Hospital Mission</p>
+            </div>
+        </div>
+
+        <div class="pad" style="background:var(--cream);">
+            <div class="section-eyebrow">Our Programmes</div>
+            <h2 class="section-title">Many ways to <em>give back</em></h2>
+            <div class="program-list">
+                <div class="program-item">
+                    <div class="program-num">01</div>
+                    <div>
+                        <div class="program-title">Medical Camps</div>
+                        <div class="program-text">Regularly organised camps offering free or subsidised medical
+                            procedures to those who cannot afford them. In 2019 alone, we served over 1,200 patients.
+                            Even through the pandemic, our camps continued to run.</div>
+                    </div>
+                </div>
+                <div class="program-item">
+                    <div class="program-num">02</div>
+                    <div>
+                        <div class="program-title">Needy Patient Fund</div>
+                        <div class="program-text">Established as part of our centenary celebrations, this fund provides
+                            financial assistance to community members who urgently need medical attention but face
+                            severe financial constraints.</div>
+                    </div>
+                </div>
+                <div class="program-item">
+                    <div class="program-num">03</div>
+                    <div>
+                        <div class="program-title">HIV/AIDS Comprehensive Care Clinic (CCC)</div>
+                        <div class="program-text">In partnership with the government and NGOs, we operate a free
+                            Comprehensive Care Clinic for HIV/AIDS patients, including outreach programmes and home
+                            health services delivered in the community.</div>
+                    </div>
+                </div>
+                <div class="program-item">
+                    <div class="program-num">04</div>
+                    <div>
+                        <div class="program-title">Linda Mama & Edu-Afya Programmes</div>
+                        <div class="program-text">Through our Gundua Health Centre, we roll out the Linda Mama programme
+                            for expectant mothers and Edu-Afya for school-going children, positively contributing to
+                            Universal Health Coverage.</div>
+                    </div>
+                </div>
+                <div class="program-item">
+                    <div class="program-num">05</div>
+                    <div>
+                        <div class="program-title">Mental Health & Child Development</div>
+                        <div class="program-text">Regular mental health awareness programmes and a Child Development
+                            Centre in development to assist children with disabilities — building a more inclusive,
+                            supported future for all.</div>
+                    </div>
+                </div>
+                <div class="program-item">
+                    <div class="program-num">06</div>
+                    <div>
+                        <div class="program-title">Covid-19 Vaccination</div>
+                        <div class="program-text">Administered over 10,000 vaccines in partnership with the Ministry of
+                            Health — recognised as the most compliant organisation for data collection and reporting,
+                            with zero spoilt vaccines.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ CONTACT ══ -->
+    <div class="page" id="page-contact">
+        <div class="page-hero"
+            style="background-image:url('https://images.unsplash.com/photo-1460574283810-2aab119d8511?w=1400&q=80');background-size:cover;">
+            <div class="section-eyebrow">Get in Touch</div>
+            <h1 class="section-title">We're here for you,<br><em style="color:var(--gold);">24 hours a day</em></h1>
+            <p class="section-sub">Whether you need to book an appointment, seek emergency care, or simply ask a
+                question — our team is always ready to help.</p>
+        </div>
+
+        <div class="contact-body">
+            <div class="contact-info">
+                <h3>Reach Us</h3>
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div>
+                        <div class="contact-label">Address</div>
+                        <div class="contact-value">Nanyuki Cottage Hospital<br>Nanyuki, Laikipia County<br>Mount Kenya
+                            Region, Kenya</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">🕐</div>
+                    <div>
+                        <div class="contact-label">Hours</div>
+                        <div class="contact-value">Open 24 Hours, 7 Days a Week<br>365 Days a Year</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📱</div>
+                    <div>
+                        <div class="contact-label">Emergency</div>
+                        <div class="contact-value">Emergency Line Available<br>Round the Clock</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">🏥</div>
+                    <div>
+                        <div class="contact-label">Our Locations</div>
+                        <div class="contact-value">Main Hospital Campus<br>Gundua Health Centre (Level 4)<br>Satellite
+                            Town Clinic</div>
+                    </div>
+                </div>
+                <div
+                    style="background:var(--green-pale);border-radius:8px;padding:1.5rem;border:1px solid var(--border);">
+                    <div
+                        style="font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--green-light);margin-bottom:0.6rem;">
+                        Insurance & Billing</div>
+                    <div style="font-size:0.97rem;color:var(--text-mid);line-height:1.75;font-weight:300;">We are
+                        accredited by NHIF and all major insurance providers. We also offer flexible billing,
+                        micro-tariffs, and financial subsidies for patients in need.</div>
+                </div>
+            </div>
+            <div class="contact-form">
+                <h3>Book an Appointment</h3>
+                <div class="form-row">
+                    <div class="form-group"><label>First Name</label><input type="text" placeholder="Jane" /></div>
+                    <div class="form-group"><label>Last Name</label><input type="text" placeholder="Wanjiku" /></div>
+                </div>
+                <div class="form-group"><label>Email Address</label><input type="email"
+                        placeholder="jane@example.com" /></div>
+                <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+254 700 000 000" />
+                </div>
+                <div class="form-group">
+                    <label>Department</label>
+                    <select>
+                        <option value="">Select a department...</option>
+                        <option>General Outpatient</option>
+                        <option>Paediatrics</option>
+                        <option>Gynaecology & Obstetrics</option>
+                        <option>Orthopaedic Surgery</option>
+                        <option>Cardiology</option>
+                        <option>Oncology</option>
+                        <option>Dialysis & Renal Care</option>
+                        <option>Dental Care</option>
+                        <option>Optical Services</option>
+                        <option>Physiotherapy</option>
+                        <option>Assisted Living (Louise Decker Centre)</option>
+                        <option>Mental Health & Psychology</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Message / Notes</label><textarea
+                        placeholder="Please describe your concern or preferred appointment time..."></textarea></div>
+                <button class="form-submit">Request Appointment →</button>
+                <p
+                    style="font-size:0.88rem;color:var(--text-light);margin-top:0.85rem;text-align:center;line-height:1.5;">
+                    Our team will respond within 24 hours. For emergencies, please call directly.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <div class="footer-logo">Nanyuki Cottage Hospital</div>
+                <div class="footer-tagline">A century of compassionate, affordable, eco-friendly healthcare at the
+                    foothills of Mount Kenya. Not-for-profit. Always for people.</div>
+                <div class="footer-accreds">
+                    <span class="accred-badge">NHIF Accredited</span>
+                    <span class="accred-badge">Level 5 Hospital</span>
+                    <span class="accred-badge">24/7 Open</span>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Navigate</h4>
+                <div class="footer-links">
+                    <span class="footer-link" onclick="showPage('home')">Home</span>
+                    <span class="footer-link" onclick="showPage('about')">About Us</span>
+                    <span class="footer-link" onclick="showPage('services')">Our Services</span>
+                    <span class="footer-link" onclick="showPage('sustainability')">Sustainability</span>
+                    <span class="footer-link" onclick="showPage('community')">Community</span>
+                    <span class="footer-link" onclick="showPage('contact')">Contact</span>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <div class="footer-links">
+                    <span class="footer-link">Emergency Care</span>
+                    <span class="footer-link">Maternity</span>
+                    <span class="footer-link">Dialysis</span>
+                    <span class="footer-link">Oncology</span>
+                    <span class="footer-link">Assisted Living</span>
+                    <span class="footer-link">Dental Care</span>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Location</h4>
+                <div class="footer-links">
+                    <span class="footer-link">Nanyuki, Laikipia</span>
+                    <span class="footer-link">Gundua Health Centre</span>
+                    <span class="footer-link">Satellite Town Clinic</span>
+                    <span class="footer-link" onclick="showPage('contact')">Book Appointment</span>
+                    <span class="footer-link">Donate / Sponsor</span>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Nanyuki Cottage Hospital. Not-for-profit charitable institution.</p>
+            <p style="color:rgba(200,168,75,0.5);">Est. 1920s · Mount Kenya Region, Kenya</p>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            document.querySelectorAll('.mobile-nav-link').forEach(l => l.classList.remove('active'));
+            document.getElementById('page-' + id).classList.add('active');
+            ['nav-', 'mnav-'].forEach(prefix => {
+                const el = document.getElementById(prefix + id);
+                if (el) el.classList.add('active');
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMenu() {
+            document.getElementById('mobileNav').classList.toggle('open');
+            document.getElementById('hamburger').classList.toggle('open');
+        }
+
+        document.addEventListener('click', function (e) {
+            const menu = document.getElementById('mobileNav');
+            const burger = document.getElementById('hamburger');
+            if (menu.classList.contains('open') && !menu.contains(e.target) && !burger.contains(e.target)) {
+                menu.classList.remove('open');
+                burger.classList.remove('open');
+            }
+        });
+
+        // Responsive assisted living grid
+        function checkAssisted() {
+            const grid = document.getElementById('assisted-grid');
+            const img = document.getElementById('assisted-img');
+            if (!grid) return;
+            if (window.innerWidth <= 768) {
+                grid.style.gridTemplateColumns = '1fr';
+                grid.style.gap = '2rem';
+                if (img) img.style.height = '240px';
+            } else {
+                grid.style.gridTemplateColumns = '1fr 1fr';
+                grid.style.gap = '4rem';
+                if (img) img.style.height = '380px';
+            }
+        }
+        window.addEventListener('resize', checkAssisted);
+        checkAssisted();
+
+        // Eco-why section padding on mobile
+        function checkEco() {
+            const sec = document.getElementById('eco-why');
+            if (!sec) return;
+            if (window.innerWidth <= 640) sec.style.padding = '3.5rem 1.5rem';
+            else if (window.innerWidth <= 1024) sec.style.padding = '4rem 2.5rem';
+            else sec.style.padding = '5rem 4rem';
+        }
+        window.addEventListener('resize', checkEco);
+        checkEco();
+    </script>
+</body>
+
+</html>
